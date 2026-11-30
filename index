@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name</title>
+  <style>
+    body {
+      background-color: #0d0d0d;
+      color: #e5e5e5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      max-width: 650px;
+      margin: 60px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    nav { margin-bottom: 40px; }
+    nav a { margin-right: 16px; color: #9ca3af; }
+    h1 { font-size: 1.5rem; margin-bottom: 4px; color: #ffffff; }
+    h2 { font-size: 1.1rem; margin-top: 36px; color: #ffffff; border-bottom: 1px solid #262626; padding-bottom: 4px; }
+    .subtitle { color: #9ca3af; font-size: 0.9rem; margin-bottom: 24px; }
+    .item { margin-bottom: 18px; }
+    .item-title { font-weight: bold; color: #f3f4f6; }
+    .item-meta { color: #9ca3af; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#home">[h] home</a>
+    <a href="#projects">[p] projects</a>
+    <a href="#links">[l] links</a>
+  </nav>
+
+  <header id="home">
+    <h1>Your Name</h1>
+    <div class="subtitle">chennai, india</div>
+    <p>
+      i'm a 16 yr old hs student. i love solving problems and building things. i enjoy programming and analysing data. if i'm not coding, i'm probably staring at the sky or obsessing over gaming mice.
+    </p>
+  </header>
+
+  <section id="projects">
+    <h2>projects</h2>
+    <div class="item">
+      <div class="item-title">intro</div>
+      <div class="item-meta">html, css, github pages</div>
+      <p>built and deployed my personal portfolio from scratch.</p>
+    </div>
+  </section>
+
+  <section id="links">
+    <h2>links</h2>
+    <p>
+      <a href="https://github.com">github</a> · 
+      <a href="mailto:r.amos.mervin.samuel@gmail.com">email</a>
+    </p>
+  </section>
+
+</body>
+</html>
