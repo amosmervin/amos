@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>movai</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --border: #e5e5e5;
+      --text: #111111;
+      --muted: #737373;
+      --listening: #dc2626;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0a0a0a;
+        --surface: #121212;
+        --border: #262626;
+        --text: #f5f5f5;
+        --muted: #888888;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 48px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .logo {
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      margin: 0;
+    }
+
+    header p {
+      color: var(--muted);
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+    }
+
+    .mic-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    .mic-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .mic-btn:hover {
+      border-color: var(--text);
+      transform: scale(1.04);
+    }
+
+    .mic-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .mic-btn.listening {
+      border-color: var(--listening);
+      color: var(--listening);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35); }
+      70% { box-shadow: 0 0 0 18px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
+    #micStatus {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      min-height: 18px;
+    }
+
+    .search-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--text);
+    }
+
+    textarea {
+      width: 100%;
+      height: 76px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      resize: none;
+      outline: none;
+      font-family: inherit;
+    }
+
+    textarea::placeholder {
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    select {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      font-size: 0.82rem;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+    }
+
+    select:hover {
+      color: var(--text);
+    }
+
+    .find-btn {
+      background: var(--text);
+      color: var(--bg);
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .find-btn:hover {
+      opacity: 0.82;
+    }
+
+    #results {
+      margin-top: 32px;
+    }
+
+    .status-msg {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 20px 0;
+    }
+
+    .card {
+      display: flex;
+      gap: 18px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card:last-of-type {
+      border-bottom: none;
+    }
+
+    .card img {
+      width: 84px;
+      height: 124px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    .meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .card h3 {
+      margin: 0 0 6px 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .reason {
+      font-size: 0.88rem;
+      color: var(--text);
+      margin: 0 0 8px 0;
+      line-height: 1.45;
+    }
+
+    .overview {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0 0 10px 0;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .links a {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--text);
+      text-decoration: none;
+      margin-right: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1px;
+    }
+
+    .links a:hover {
+      border-color: var(--text);
+    }
+
+    .related-box {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .related-box h4 {
+      margin: 0 0 12px 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .related-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .related-tags a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+
+    .related-tags a:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    footer {
+      margin-top: auto;
+      padding-top: 48px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1 class="logo">movai</h1>
+      <p>describe a scene to find the film</p>
+    </header>
+
+    <div class="mic-wrapper">
+      <button id="micBtn" class="mic-btn" type="button" title="Tap to speak" aria-label="Voice search">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <line x1="12" y1="19" x2="12" y2="22"></line>
+        </svg>
+      </button>
+      <div id="micStatus">tap to speak</div>
+    </div>
+
+    <div class="search-box">
+      <textarea id="sceneInput" placeholder="e.g. a hero fights in the rain inside a metro station while classical music plays..."></textarea>
+      <div class="controls">
+        <select id="voiceLang" title="Speech Recognition Language">
+          <option value="en-IN">english (india)</option>
+          <option value="en-US">english (us)</option>
+          <option value="ta-IN">tamil</option>
+          <option value="hi-IN">hindi</option>
+          <option value="te-IN">telugu</option>
+          <option value="ml-IN">malayalam</option>
+        </select>
+        <button id="findBtn" class="find-btn" type="button">identify</button>
+      </div>
+    </div>
+
+    <div id="results"></div>
+  </div>
+
+  <footer>movai</footer>
+
+  <script>
+    const GEMINI_API_KEY = "AQ.Ab8RN6IQelg7FK810tjJt1ZUb_tADr6FXLfYVEccFGHJC_4J4w";
+    const TMDB_API_KEY = "6a5b2dd8eadb3b75496899f8a8fdcbf2";
+
+    const micBtn = document.getElementById("micBtn");
+    const micStatus = document.getElementById("micStatus");
+    const sceneInput = document.getElementById("sceneInput");
+    const voiceLang = document.getElementById("voiceLang");
+    const findBtn = document.getElementById("findBtn");
+    const resultsDiv = document.getElementById("results");
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let isListening = false;
+
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = true;
+
+      recognition.onstart = function () {
+        isListening = true;
+        micBtn.classList.add("listening");
+        micStatus.textContent = "listening...";
+      };
+
+      recognition.onresult = function (event) {
+        let transcript = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        sceneInput.value = transcript;
+      };
+
+      recognition.onerror = function (event) {
+        micStatus.textContent = "mic error: " + event.error;
+        stopListeningUI();
+      };
+
+      recognition.onend = function () {
+        stopListeningUI();
+        if (sceneInput.value.trim().length > 3) {
+          micStatus.textContent = "searching...";
+          findMovie();
+        } else {
+          micStatus.textContent = "tap to speak";
+        }
+      };
+
+      micBtn.addEventListener("click", function () {
+        if (isListening) {
+          recognition.stop();
+        } else {
+          recognition.lang = voiceLang.value;
+          sceneInput.value = "";
+          recognition.start();
+        }
+      });
+    } else {
+      micBtn.disabled = true;
+      micBtn.style.opacity = "0.4";
+      micStatus.textContent = "voice search unavailable in this browser";
+    }
+
+    function stopListeningUI() {
+      isListening = false;
+      micBtn.classList.remove("listening");
+    }
+
+    findBtn.addEventListener("click", findMovie);
+
+    sceneInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        findMovie();
+      }
+    });
+
+    async function findMovie() {
+      const description = sceneInput.value.trim();
