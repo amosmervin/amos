@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>movai</title>
   <style>
     :root {
@@ -24,12 +24,10 @@
       }
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
       margin: 0;
@@ -38,7 +36,6 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      -webkit-font-smoothing: antialiased;
     }
 
     .container {
@@ -48,11 +45,11 @@
 
     header {
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 36px;
     }
 
     .logo {
-      font-size: 1.85rem;
+      font-size: 1.9rem;
       font-weight: 600;
       letter-spacing: -0.04em;
       margin: 0;
@@ -68,7 +65,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
 
     .mic-btn {
@@ -125,7 +122,6 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 16px;
-      transition: border-color 0.2s ease;
     }
 
     .search-box:focus-within {
@@ -145,9 +141,7 @@
       font-family: inherit;
     }
 
-    textarea::placeholder {
-      color: var(--muted);
-    }
+    textarea::placeholder { color: var(--muted); }
 
     .controls {
       display: flex;
@@ -168,7 +162,6 @@
       font-size: 0.82rem;
       font-family: inherit;
       cursor: pointer;
-      outline: none;
     }
 
     select option {
@@ -185,16 +178,11 @@
       font-weight: 500;
       font-size: 0.85rem;
       cursor: pointer;
-      transition: opacity 0.2s ease;
     }
 
-    .find-btn:hover {
-      opacity: 0.82;
-    }
+    .find-btn:hover { opacity: 0.82; }
 
-    #results {
-      margin-top: 32px;
-    }
+    #results { margin-top: 32px; }
 
     .status-msg {
       text-align: center;
@@ -211,9 +199,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .card:last-of-type {
-      border-bottom: none;
-    }
+    .card:last-of-type { border-bottom: none; }
 
     .card img {
       width: 84px;
@@ -253,9 +239,7 @@
       padding-bottom: 1px;
     }
 
-    .links a:hover {
-      border-color: var(--text);
-    }
+    .links a:hover { border-color: var(--text); }
 
     .related-box {
       margin-top: 24px;
@@ -307,7 +291,7 @@
     </header>
 
     <div class="mic-wrapper">
-      <button id="micBtn" class="mic-btn" type="button" title="Tap to speak" aria-label="Voice search">
+      <button id="micBtn" class="mic-btn" type="button" onclick="toggleMic()" aria-label="Voice search">
         <svg viewBox="0 0 24 24">
           <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
           <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
@@ -318,18 +302,18 @@
     </div>
 
     <div class="search-box">
-      <textarea id="sceneInput" placeholder="e.g. wakes up from coma in empty london hospital zombies..."></textarea>
+      <textarea id="sceneInput" onkeydown="handleEnter(event)" placeholder="e.g. wakes up from coma in empty london hospital zombies..."></textarea>
       <div class="controls">
-        <select id="voiceLang" title="Speech Recognition Language">
+        <select id="voiceLang">
           <option value="en-IN">english (india)</option>
-          <option value="ta-IN">tamil (தமிழ்)</option>
-          <option value="hi-IN">hindi (हिन्दी)</option>
-          <option value="te-IN">telugu (తెలుగు)</option>
-          <option value="ml-IN">malayalam (മലയാളം)</option>
-          <option value="kn-IN">kannada (ಕನ್ನಡ)</option>
+          <option value="ta-IN">tamil</option>
+          <option value="hi-IN">hindi</option>
+          <option value="te-IN">telugu</option>
+          <option value="ml-IN">malayalam</option>
+          <option value="kn-IN">kannada</option>
           <option value="en-US">english (us)</option>
         </select>
-        <button id="findBtn" class="find-btn" type="button">identify</button>
+        <button id="findBtn" class="find-btn" type="button" onclick="findMovie()">identify</button>
       </div>
     </div>
 
@@ -339,89 +323,89 @@
   <footer>movai</footer>
 
   <script>
-    const TMDB_API_KEY = "6a5b2dd8eadb3b75496899f8a8fdcbf2";
-
-    const micBtn = document.getElementById("micBtn");
-    const micStatus = document.getElementById("micStatus");
-    const sceneInput = document.getElementById("sceneInput");
-    const voiceLang = document.getElementById("voiceLang");
-    const findBtn = document.getElementById("findBtn");
-    const resultsDiv = document.getElementById("results");
-
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    let recognition = null;
-    let isListening = false;
+    var TMDB_API_KEY = "6a5b2dd8eadb3b75496899f8a8fdcbf2";
+    var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var recognition = null;
+    var isListening = false;
 
     if (SpeechRecognition) {
       recognition = new SpeechRecognition();
       recognition.continuous = false;
       recognition.interimResults = true;
 
-      recognition.onstart = function () {
+      recognition.onstart = function() {
         isListening = true;
-        micBtn.classList.add("listening");
-        micStatus.textContent = "listening... speak now";
+        document.getElementById("micBtn").classList.add("listening");
+        document.getElementById("micStatus").textContent = "listening... speak now";
       };
 
-      recognition.onresult = function (event) {
-        let transcript = "";
-        for (let i = event.resultIndex; i < event.results.length; i++) {
+      recognition.onresult = function(event) {
+        var transcript = "";
+        for (var i = event.resultIndex; i < event.results.length; i++) {
           transcript += event.results[i][0].transcript;
         }
-        sceneInput.value = transcript;
+        document.getElementById("sceneInput").value = transcript;
       };
 
-      recognition.onerror = function (event) {
-        micStatus.textContent = "mic error: " + event.error;
+      recognition.onerror = function(event) {
+        document.getElementById("micStatus").textContent = "mic error: " + event.error;
         stopListeningUI();
       };
 
-      recognition.onend = function () {
+      recognition.onend = function() {
         stopListeningUI();
-        if (sceneInput.value.trim().length > 2) {
-          micStatus.textContent = "searching...";
+        var text = document.getElementById("sceneInput").value.trim();
+        if (text.length > 2) {
+          document.getElementById("micStatus").textContent = "searching...";
           findMovie();
         } else {
-          micStatus.textContent = "tap to speak";
+          document.getElementById("micStatus").textContent = "tap to speak";
         }
       };
     }
 
-    micBtn.addEventListener("click", function () {
+    function toggleMic() {
+      var statusEl = document.getElementById("micStatus");
       if (!SpeechRecognition) {
-        micStatus.textContent = "voice search requires Chrome, Edge, or Safari";
+        statusEl.textContent = "voice search is only supported in Chrome, Edge, or Safari";
         return;
       }
       if (isListening) {
         recognition.stop();
       } else {
         try {
-          recognition.lang = voiceLang.value;
-          sceneInput.value = "";
+          recognition.lang = document.getElementById("voiceLang").value;
+          document.getElementById("sceneInput").value = "";
           recognition.start();
         } catch (e) {
-          micStatus.textContent = "mic error: " + e.message;
+          statusEl.textContent = "mic error: " + e.message;
         }
       }
-    });
+    }
 
     function stopListeningUI() {
       isListening = false;
-      micBtn.classList.remove("listening");
+      document.getElementById("micBtn").classList.remove("listening");
     }
 
-    findBtn.addEventListener("click", findMovie);
-
-    sceneInput.addEventListener("keydown", function (event) {
+    function handleEnter(event) {
       if (event.key === "Enter" && !event.shiftKey) {
         event.preventDefault();
         findMovie();
       }
-    });
+    }
 
     function stripHtml(html) {
-      const tmp = document.createElement("div");
+      var tmp = document.createElement("div");
       tmp.innerHTML = html;
       return tmp.textContent || tmp.innerText || "";
     }
 
+    async function findMovie() {
+      var description = document.getElementById("sceneInput").value.trim();
+      var resultsDiv = document.getElementById("results");
+      var statusEl = document.getElementById("micStatus");
+
+      if (!description) {
+        resultsDiv.innerHTML = '<div class="status-msg">type or speak a movie scene first</div>';
+        return;
