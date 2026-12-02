@@ -291,7 +291,7 @@
     </header>
 
     <div class="mic-wrapper">
-      <button id="micBtn" class="mic-btn" type="button" onclick="toggleMic()" aria-label="Voice search">
+      <button id="micBtn" class="mic-btn" type="button" onclick="toggleMic()">
         <svg viewBox="0 0 24 24">
           <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
           <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
@@ -401,7 +401,7 @@
       return tmp.textContent || tmp.innerText || "";
     }
 
-    async function findMovie() {
+    function findMovie() {
       var description = document.getElementById("sceneInput").value.trim();
       var resultsDiv = document.getElementById("results");
       var statusEl = document.getElementById("micStatus");
@@ -409,3 +409,5 @@
       if (!description) {
         resultsDiv.innerHTML = '<div class="status-msg">type or speak a movie scene first</div>';
         return;
+      }
+
