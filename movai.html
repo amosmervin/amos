@@ -6,305 +6,111 @@
   <title>movai</title>
   <style>
     :root {
-      --bg: #fafafa;
-      --surface: #ffffff;
-      --border: #e5e5e5;
-      --text: #111111;
-      --muted: #737373;
-      --listening: #dc2626;
+      --bg: #fafafa; --surface: #fff; --border: #e5e5e5;
+      --text: #111; --muted: #737373; --listening: #dc2626; --error: #dc2626;
     }
-
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0a0a0a;
-        --surface: #141414;
-        --border: #2a2a2a;
-        --text: #f5f5f5;
-        --muted: #8a8a8a;
+        --bg: #0a0a0a; --surface: #141414; --border: #2a2a2a;
+        --text: #f5f5f5; --muted: #8a8a8a; --error: #f87171;
       }
     }
-
     * { box-sizing: border-box; }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      margin: 0;
-      padding: 48px 20px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      background: var(--bg); color: var(--text); margin: 0; padding: 48px 20px;
+      min-height: 100vh; display: flex; flex-direction: column; align-items: center;
     }
-
-    .container {
-      width: 100%;
-      max-width: 600px;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 36px;
-    }
-
-    .logo {
-      font-size: 1.9rem;
-      font-weight: 600;
-      letter-spacing: -0.04em;
-      margin: 0;
-    }
-
-    header p {
-      color: var(--muted);
-      margin: 6px 0 0;
-      font-size: 0.9rem;
-    }
-
-    .mic-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 32px;
-    }
-
+    .container { width: 100%; max-width: 600px; }
+    header { text-align: center; margin-bottom: 36px; }
+    .logo { font-size: 1.9rem; font-weight: 600; letter-spacing: -0.04em; margin: 0; }
+    header p { color: var(--muted); margin: 6px 0 0; font-size: .9rem; }
+    .mic-wrapper { display: flex; flex-direction: column; align-items: center; margin-bottom: 32px; }
     .mic-btn {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      width: 68px; height: 68px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); cursor: pointer; display: flex;
+      align-items: center; justify-content: center; transition: transform .2s ease, border-color .2s ease;
     }
-
-    .mic-btn:hover {
-      border-color: var(--text);
-      transform: scale(1.04);
-    }
-
-    .mic-btn svg {
-      width: 22px;
-      height: 22px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .mic-btn.listening {
-      border-color: var(--listening);
-      color: var(--listening);
-      animation: pulse 1.6s infinite;
-    }
-
+    .mic-btn:hover { border-color: var(--text); transform: scale(1.04); }
+    .mic-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .mic-btn.listening { border-color: var(--listening); color: var(--listening); animation: pulse 1.6s infinite; }
     @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35); }
-      70% { box-shadow: 0 0 0 18px rgba(220, 38, 38, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(220,38,38,.35); }
+      70% { box-shadow: 0 0 0 18px rgba(220,38,38,0); }
+      100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); }
     }
-
-    #micStatus {
-      margin-top: 12px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-align: center;
-      min-height: 18px;
-    }
-
-    .search-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-    }
-
-    .search-box:focus-within {
-      border-color: var(--text);
-    }
-
+    #micStatus { margin-top: 12px; font-size: .8rem; color: var(--muted); text-align: center; min-height: 18px; }
+    .search-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .search-box:focus-within { border-color: var(--text); }
     textarea {
-      width: 100%;
-      height: 76px;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      font-size: 0.95rem;
-      line-height: 1.5;
-      resize: none;
-      outline: none;
-      font-family: inherit;
+      width: 100%; min-height: 76px; background: transparent; border: none; color: var(--text);
+      font-size: .95rem; line-height: 1.5; resize: vertical; outline: none; font-family: inherit;
     }
-
     textarea::placeholder { color: var(--muted); }
-
+    .upload-row { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .upload-label { font-size: .82rem; color: var(--muted); }
+    input[type=file] { max-width: 100%; color: var(--muted); font: inherit; font-size: .8rem; }
+    #imagePreview { display: none; max-width: 100%; max-height: 220px; object-fit: contain; margin-top: 12px; border-radius: 8px; }
     .controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      gap: 12px;
+      display: flex; justify-content: space-between; align-items: center; margin-top: 12px;
+      padding-top: 12px; border-top: 1px solid var(--border); gap: 12px;
     }
-
     select {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-size: 0.82rem;
-      font-family: inherit;
-      cursor: pointer;
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 10px; font-size: .82rem; font-family: inherit; cursor: pointer;
     }
-
-    select option {
-      background: var(--surface);
-      color: var(--text);
-    }
-
     .find-btn {
-      background: var(--text);
-      color: var(--bg);
-      border: none;
-      padding: 8px 18px;
-      border-radius: 8px;
-      font-weight: 500;
-      font-size: 0.85rem;
-      cursor: pointer;
+      background: var(--text); color: var(--bg); border: none; padding: 9px 18px;
+      border-radius: 8px; font-weight: 500; font-size: .85rem; cursor: pointer;
     }
-
-    .find-btn:hover { opacity: 0.82; }
-
+    .find-btn:hover { opacity: .82; }
+    .find-btn:disabled { opacity: .5; cursor: wait; }
     #results { margin-top: 32px; }
-
-    .status-msg {
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--muted);
-      padding: 20px 0;
-      line-height: 1.5;
+    .status-msg { text-align: center; font-size: .88rem; color: var(--muted); padding: 20px 0; line-height: 1.5; }
+    .status-msg.error { color: var(--error); }
+    .results-heading { font-size: .9rem; color: var(--muted); margin: 0 0 8px; font-weight: 500; }
+    .card { padding: 18px 0; border-bottom: 1px solid var(--border); }
+    .card:last-child { border-bottom: none; }
+    .match-label { color: var(--muted); font-size: .75rem; margin-bottom: 5px; }
+    .card h3 { margin: 0 0 5px; font-size: 1.05rem; font-weight: 600; }
+    .meta { font-size: .78rem; color: var(--muted); margin-bottom: 8px; }
+    .reason { font-size: .86rem; color: var(--text); margin: 0; line-height: 1.5; }
+    .tmdb-link {
+      display: inline-block; margin-top: 9px; font-size: .78rem; color: var(--text);
+      text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 1px;
     }
-
-    .card {
-      display: flex;
-      gap: 18px;
-      padding: 18px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .card:last-of-type { border-bottom: none; }
-
-    .card img {
-      width: 84px;
-      height: 124px;
-      border-radius: 6px;
-      object-fit: cover;
-      background: var(--border);
-      flex-shrink: 0;
-    }
-
-    .meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .card h3 {
-      margin: 0 0 6px 0;
-      font-size: 1.05rem;
-      font-weight: 600;
-    }
-
-    .reason {
-      font-size: 0.86rem;
-      color: var(--text);
-      margin: 0 0 8px 0;
-      line-height: 1.45;
-    }
-
-    .links a {
-      display: inline-block;
-      font-size: 0.78rem;
-      color: var(--text);
-      text-decoration: none;
-      margin-right: 16px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1px;
-    }
-
-    .links a:hover { border-color: var(--text); }
-
-    .related-box {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
-
-    .related-box h4 {
-      margin: 0 0 12px 0;
-      color: var(--muted);
-      font-size: 0.8rem;
-      font-weight: 500;
-    }
-
-    .related-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .related-tags a {
-      color: var(--muted);
-      text-decoration: none;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      border: 1px solid var(--border);
-    }
-
-    .related-tags a:hover {
-      color: var(--text);
-      border-color: var(--text);
-    }
-
-    footer {
-      margin-top: auto;
-      padding-top: 48px;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
+    .tmdb-link:hover { border-color: var(--text); }
+    footer { margin-top: auto; padding-top: 48px; font-size: .75rem; color: var(--muted); text-align: center; }
+    @media (max-width: 420px) { body { padding: 32px 16px; } .controls { align-items: stretch; } select { max-width: 58%; } }
   </style>
 </head>
 <body>
-
   <div class="container">
     <header>
       <h1 class="logo">movai</h1>
-      <p>describe a scene to find the film</p>
+      <p>describe a scene or upload a screenshot to find the film</p>
     </header>
 
     <div class="mic-wrapper">
-      <button id="micBtn" class="mic-btn" type="button" onclick="toggleMic()">
-        <svg viewBox="0 0 24 24">
+      <button id="micBtn" class="mic-btn" type="button" aria-label="Start voice search">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
           <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
           <line x1="12" y1="19" x2="12" y2="22"></line>
         </svg>
       </button>
-      <div id="micStatus">tap to speak</div>
+      <div id="micStatus" aria-live="polite">tap to speak</div>
     </div>
 
     <div class="search-box">
-      <textarea id="sceneInput" onkeydown="handleEnter(event)" placeholder="e.g. wakes up from coma in empty london hospital zombies..."></textarea>
+      <textarea id="sceneInput" placeholder="Describe what happens in the scene... (Tamil or English, for example)"></textarea>
+      <div class="upload-row">
+        <span class="upload-label">Or upload a movie screenshot:</span>
+        <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+      </div>
+      <img id="imagePreview" alt="Selected screenshot preview">
       <div class="controls">
-        <select id="voiceLang">
+        <select id="voiceLang" aria-label="Voice input language">
           <option value="en-IN">english (india)</option>
           <option value="ta-IN">tamil</option>
           <option value="hi-IN">hindi</option>
@@ -313,101 +119,382 @@
           <option value="kn-IN">kannada</option>
           <option value="en-US">english (us)</option>
         </select>
-        <button id="findBtn" class="find-btn" type="button" onclick="findMovie()">identify</button>
+        <button id="findBtn" class="find-btn" type="button">identify</button>
       </div>
     </div>
 
-    <div id="results"></div>
+    <div id="results" aria-live="polite"></div>
   </div>
 
-  <footer>movai</footer>
+  <footer>
+    movai · AI scene analysis by Gemini. Movie information by TMDB.
+    This product uses the TMDB API but is not endorsed or certified by TMDB.
+  </footer>
 
   <script>
-    var TMDB_API_KEY = "6a5b2dd8eadb3b75496899f8a8fdcbf2";
-    var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    var recognition = null;
-    var isListening = false;
+    // Add your NEW Gemini API key below. Do not reuse the key you posted publicly.
+    const GEMINI_API_KEY = "AQ.Ab8RN6LZmnYweAXcGivPTx5MoV-50nzpTQtJ9lpnSd5ZMYrGew".trim();
+
+    // TMDB key from your original MovAI file.
+    const TMDB_API_KEY = "6a5b2dd8eadb3b75496899f8a8fdcbf2";
+    const GEMINI_MODEL = "gemini-3.5-flash-lite";
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let isListening = false;
+    let selectedImage = null;
+
+    const micBtn = document.getElementById("micBtn");
+    const findBtn = document.getElementById("findBtn");
+    const sceneInput = document.getElementById("sceneInput");
+    const imageInput = document.getElementById("imageInput");
+    const imagePreview = document.getElementById("imagePreview");
+    const resultsDiv = document.getElementById("results");
+    const statusEl = document.getElementById("micStatus");
 
     if (SpeechRecognition) {
       recognition = new SpeechRecognition();
       recognition.continuous = false;
-      recognition.interimResults = true;
+      recognition.interimResults = false;
 
       recognition.onstart = function() {
         isListening = true;
-        document.getElementById("micBtn").classList.add("listening");
-        document.getElementById("micStatus").textContent = "listening... speak now";
+        micBtn.classList.add("listening");
+        statusEl.textContent = "listening... speak now";
       };
 
       recognition.onresult = function(event) {
-        var transcript = "";
-        for (var i = event.resultIndex; i < event.results.length; i++) {
-          transcript += event.results[i][0].transcript;
+        let transcript = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          if (event.results[i].isFinal) transcript += event.results[i][0].transcript;
         }
-        document.getElementById("sceneInput").value = transcript;
+        if (transcript.trim()) sceneInput.value = transcript.trim();
       };
 
       recognition.onerror = function(event) {
-        document.getElementById("micStatus").textContent = "mic error: " + event.error;
+        statusEl.textContent = "microphone error: " + event.error;
         stopListeningUI();
       };
 
       recognition.onend = function() {
         stopListeningUI();
-        var text = document.getElementById("sceneInput").value.trim();
-        if (text.length > 2) {
-          document.getElementById("micStatus").textContent = "searching...";
-          findMovie();
-        } else {
-          document.getElementById("micStatus").textContent = "tap to speak";
-        }
+        if (sceneInput.value.trim()) findMovie();
+        else statusEl.textContent = "tap to speak";
       };
     }
 
     function toggleMic() {
-      var statusEl = document.getElementById("micStatus");
       if (!SpeechRecognition) {
-        statusEl.textContent = "voice search is only supported in Chrome, Edge, or Safari";
+        statusEl.textContent = "Voice input needs Chrome or Edge, microphone permission, and HTTPS or localhost.";
         return;
       }
-      if (isListening) {
-        recognition.stop();
-      } else {
-        try {
-          recognition.lang = document.getElementById("voiceLang").value;
-          document.getElementById("sceneInput").value = "";
-          recognition.start();
-        } catch (e) {
-          statusEl.textContent = "mic error: " + e.message;
-        }
+      if (isListening) { recognition.stop(); return; }
+      try {
+        recognition.lang = document.getElementById("voiceLang").value;
+        sceneInput.value = "";
+        recognition.start();
+      } catch (error) {
+        statusEl.textContent = "microphone error: " + error.message;
       }
     }
 
     function stopListeningUI() {
       isListening = false;
-      document.getElementById("micBtn").classList.remove("listening");
+      micBtn.classList.remove("listening");
     }
 
-    function handleEnter(event) {
+    function showStatus(message, isError = false) {
+      resultsDiv.replaceChildren();
+      const el = document.createElement("div");
+      el.className = isError ? "status-msg error" : "status-msg";
+      el.textContent = message;
+      resultsDiv.appendChild(el);
+    }
+
+    function addText(parent, tag, className, value) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      el.textContent = value;
+      parent.appendChild(el);
+      return el;
+    }
+
+    function imageToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(",")[1]);
+        reader.onerror = () => reject(new Error("Could not read the selected image."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    imageInput.addEventListener("change", function() {
+      const file = imageInput.files && imageInput.files[0];
+      selectedImage = null;
+      imagePreview.style.display = "none";
+      imagePreview.removeAttribute("src");
+
+      if (!file) return;
+      if (!["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.type)) {
+        imageInput.value = "";
+        showStatus("Please select a JPG, PNG, WEBP or GIF image.", true);
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        imageInput.value = "";
+        showStatus("Please choose an image smaller than 10 MB.", true);
+        return;
+      }
+
+      selectedImage = file;
+      imagePreview.src = URL.createObjectURL(file);
+      imagePreview.style.display = "block";
+      statusEl.textContent = "screenshot ready";
+    });
+
+    async function askGemini(description, imageFile) {
+      if (!GEMINI_API_KEY || GEMINI_API_KEY === "PASTE_YOUR_NEW_GEMINI_API_KEY_HERE") {
+        throw new Error("Add your new Gemini API key in the GEMINI_API_KEY line near the top of the script.");
+      }
+
+      const parts = [];
+      const prompt = `
+You are MovAI, a careful movie-identification assistant. Identify films from the user's scene description and/or screenshot.
+The user's description may be in Tamil, English, Hindi, Telugu, Malayalam, Kannada, or another language.
+Understand and translate the meaning internally. Do not assume the scene is from a famous film.
+Use visual clues from the screenshot when one is supplied: actors, costumes, setting, objects, cinematography, visible text, and action.
+Return up to 8 plausible real movie candidates, ranked from most likely to least likely. Prefer exact movie titles and original release years.
+Do not invent certainty. If evidence is weak, say so and give multiple possibilities.
+If the input is insufficient to suggest a movie, return an empty candidates array and explain what extra clue would help.
+Return ONLY valid JSON in this exact shape:
+{
+  "scene_summary": "brief neutral summary of the scene",
+  "candidates": [
+    {
+      "title": "official or commonly used movie title",
+      "year": 2002,
+      "confidence": "High, Medium, or Low",
+      "reason": "specific clues connecting the scene to this movie",
+      "search_query": "best concise English title/query to search in TMDB"
+    }
+  ],
+  "extra_clue": "one useful detail the user could add, or an empty string"
+}
+The year must be a four-digit number or null. Never fabricate a movie title.`;
+
+      parts.push({ text: prompt + "\n\nUser's scene description:\n" + (description || "(No text description; identify from the screenshot.)") });
+
+      if (imageFile) {
+        const base64 = await imageToBase64(imageFile);
+        parts.push({ inlineData: { mimeType: imageFile.type, data: base64 } });
+      }
+
+      const response = await fetch(
+        "https://generativelanguage.googleapis.com/v1beta/models/" +
+          encodeURIComponent(GEMINI_MODEL) + ":generateContent",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": GEMINI_API_KEY
+          },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: parts }],
+            generationConfig: {
+              temperature: 0.2,
+              responseMimeType: "application/json"
+            }
+          })
+        }
+      );
+
+      const data = await response.json();
+      if (!response.ok) {
+        const apiError = (data && data.error) ? data.error : {};
+        const details = Array.isArray(apiError.details) ? apiError.details : [];
+        const reason = details.map(item => item && item.reason).filter(Boolean)[0] || "";
+        const status = apiError.status || "";
+        const message = apiError.message || "Gemini request failed.";
+        const diagnostic = [
+          message,
+          "HTTP: " + response.status,
+          status ? "Status: " + status : "",
+          reason ? "Reason: " + reason : "",
+          "Model: " + GEMINI_MODEL
+        ].filter(Boolean).join("\\n");
+        throw new Error(diagnostic);
+      }
+
+      const output = data.candidates && data.candidates[0] &&
+        data.candidates[0].content && data.candidates[0].content.parts
+        ? data.candidates[0].content.parts.map(p => p.text || "").join("")
+        : "";
+
+      if (!output) throw new Error("Gemini returned an empty response. Try another description or screenshot.");
+
+      try {
+        return JSON.parse(output);
+      } catch (e) {
+        const cleaned = output.replace(/^```json\s*/i, "").replace(/^```\s*/, "").replace(/\s*```$/, "");
+        try { return JSON.parse(cleaned); }
+        catch (_) { throw new Error("Gemini returned an unreadable result. Please try again."); }
+      }
+    }
+
+    async function searchTMDB(candidate) {
+      const query = candidate.search_query || candidate.title;
+      const url = new URL("https://api.themoviedb.org/3/search/movie");
+      url.searchParams.set("api_key", TMDB_API_KEY);
+      url.searchParams.set("query", query);
+      url.searchParams.set("include_adult", "false");
+      url.searchParams.set("language", "en-US");
+      url.searchParams.set("page", "1");
+
+      if (candidate.year && Number.isInteger(candidate.year)) {
+        url.searchParams.set("year", String(candidate.year));
+      }
+
+      let response = await fetch(url.toString());
+      let data = await response.json();
+
+      // If year-specific search returns nothing, retry without the year.
+      if (response.ok && (!data.results || data.results.length === 0) && candidate.year) {
+        url.searchParams.delete("year");
+        response = await fetch(url.toString());
+        data = await response.json();
+      }
+
+      if (!response.ok) {
+        const msg = data && data.status_message ? data.status_message : "TMDB request failed.";
+        throw new Error(msg);
+      }
+      return data.results || [];
+    }
+
+    async function renderMovieMatches(aiResult, description) {
+      const candidates = Array.isArray(aiResult.candidates) ? aiResult.candidates.slice(0, 8) : [];
+      resultsDiv.replaceChildren();
+
+      const summary = aiResult.scene_summary || "Gemini analysed your input.";
+      addText(resultsDiv, "p", "results-heading", "AI scene analysis: " + summary);
+
+      if (!candidates.length) {
+        showStatus(aiResult.extra_clue || "I couldn't identify a likely movie. Add another scene detail or upload a clearer screenshot.");
+        return;
+      }
+
+      statusEl.textContent = "checking movie titles in TMDB...";
+      const lookupResults = await Promise.allSettled(candidates.map(searchTMDB));
+      const seen = new Set();
+      const matches = [];
+
+      candidates.forEach((candidate, index) => {
+        const result = lookupResults[index];
+        if (result.status !== "fulfilled") return;
+
+        let movieList = result.value;
+        // If year-filtered results exist, prefer the closest matching release year.
+        if (candidate.year) {
+          movieList = movieList.slice().sort((a, b) => {
+            const ay = parseInt((a.release_date || "").slice(0, 4), 10);
+            const by = parseInt((b.release_date || "").slice(0, 4), 10);
+            return Math.abs((ay || 0) - candidate.year) - Math.abs((by || 0) - candidate.year);
+          });
+        }
+
+        const movie = movieList.find(m => !seen.has(m.id));
+        if (movie) {
+          seen.add(movie.id);
+          matches.push({ movie, candidate });
+        }
+      });
+
+      if (!matches.length) {
+        const note = lookupResults.find(r => r.status === "rejected");
+        showStatus(
+          note ? "Gemini found possible titles, but TMDB lookup failed: " + note.reason.message
+               : "Gemini suggested titles, but TMDB could not find matching records. Try another description or screenshot.",
+          !!note
+        );
+        return;
+      }
+
+      addText(resultsDiv, "p", "results-heading",
+        matches.length + " possible match" + (matches.length === 1 ? "" : "es") +
+        " (ranked by Gemini; verify the clues):");
+
+      matches.forEach((item, index) => {
+        const movie = item.movie;
+        const candidate = item.candidate;
+        const card = document.createElement("article");
+        card.className = "card";
+
+        addText(card, "div", "match-label",
+          "POSSIBLE MATCH " + (index + 1) + " · " + (candidate.confidence || "Unrated") + " confidence");
+
+        const title = movie.title || movie.original_title || candidate.title || "Untitled";
+        addText(card, "h3", "", title);
+
+        const year = movie.release_date ? movie.release_date.slice(0, 4) : "Year unknown";
+        const rating = typeof movie.vote_average === "number" && movie.vote_average > 0
+          ? "TMDB rating: " + movie.vote_average.toFixed(1) + "/10" : "";
+        addText(card, "div", "meta", [year, rating].filter(Boolean).join(" · "));
+
+        addText(card, "p", "reason", candidate.reason || movie.overview || "Gemini suggested this title based on the scene.");
+        if (movie.overview && candidate.reason) {
+          addText(card, "p", "reason", "TMDB plot: " + movie.overview);
+        }
+
+        const link = document.createElement("a");
+        link.className = "tmdb-link";
+        link.href = "https://www.themoviedb.org/movie/" + encodeURIComponent(movie.id);
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "View on TMDB";
+        card.appendChild(link);
+        resultsDiv.appendChild(card);
+      });
+
+      if (aiResult.extra_clue) {
+        addText(resultsDiv, "p", "status-msg", "To narrow it down: " + aiResult.extra_clue);
+      }
+    }
+
+    async function findMovie() {
+      const description = sceneInput.value.trim();
+      if (!description && !selectedImage) {
+        showStatus("Describe a scene or upload a screenshot first.");
+        return;
+      }
+
+      findBtn.disabled = true;
+      findBtn.textContent = "analysing...";
+      statusEl.textContent = "Gemini is analysing your scene...";
+      showStatus("Analysing scene with Gemini AI. This may take a few seconds...");
+
+      try {
+        const aiResult = await askGemini(description, selectedImage);
+        await renderMovieMatches(aiResult, description);
+        statusEl.textContent = "search complete";
+      } catch (error) {
+        console.error("MovAI error:", error);
+        showStatus("Unable to identify the movie: " + (error.message || "Unknown error"), true);
+        statusEl.textContent = "search failed";
+      } finally {
+        findBtn.disabled = false;
+        findBtn.textContent = "identify";
+      }
+    }
+
+    micBtn.addEventListener("click", toggleMic);
+    findBtn.addEventListener("click", findMovie);
+
+    sceneInput.addEventListener("keydown", function(event) {
       if (event.key === "Enter" && !event.shiftKey) {
         event.preventDefault();
         findMovie();
       }
-    }
-
-    function stripHtml(html) {
-      var tmp = document.createElement("div");
-      tmp.innerHTML = html;
-      return tmp.textContent || tmp.innerText || "";
-    }
-
-    function findMovie() {
-      var description = document.getElementById("sceneInput").value.trim();
-      var resultsDiv = document.getElementById("results");
-      var statusEl = document.getElementById("micStatus");
-
-      if (!description) {
-        resultsDiv.innerHTML = '<div class="status-msg">type or speak a movie scene first</div>';
-        return;
-      }
-
+    });
+  </script>
+</body>
+</html>
