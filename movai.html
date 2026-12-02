@@ -33,7 +33,7 @@
       background: var(--bg);
       color: var(--text);
       margin: 0;
-      padding: 40px 20px;
+      padding: 48px 20px;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -48,7 +48,7 @@
 
     header {
       text-align: center;
-      margin-bottom: 32px;
+      margin-bottom: 40px;
     }
 
     .logo {
@@ -64,46 +64,11 @@
       font-size: 0.9rem;
     }
 
-    /* API Key Bar */
-    .key-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 28px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      align-items: center;
-    }
-
-    .key-bar input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      font-size: 0.8rem;
-      outline: none;
-      font-family: monospace;
-    }
-
-    .key-bar a {
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-decoration: none;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    .key-bar a:hover {
-      color: var(--text);
-    }
-
-    /* Mic Button */
     .mic-wrapper {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 32px;
+      margin-bottom: 36px;
     }
 
     .mic-btn {
@@ -155,7 +120,6 @@
       min-height: 18px;
     }
 
-    /* Search Box */
     .search-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -228,7 +192,6 @@
       opacity: 0.82;
     }
 
-    /* Results */
     #results {
       margin-top: 32px;
     }
@@ -274,21 +237,10 @@
     }
 
     .reason {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text);
       margin: 0 0 8px 0;
       line-height: 1.45;
-    }
-
-    .overview {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin: 0 0 10px 0;
-      line-height: 1.4;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
 
     .links a {
@@ -354,13 +306,6 @@
       <p>describe a scene to find the film</p>
     </header>
 
-    <!-- Gemini Key Input (Must start with AIza...) -->
-    <div class="key-bar">
-      <input id="geminiKeyInput" type="password" placeholder="paste gemini api key (starts with AIza...)" />
-      <a href="https://google.com" target="_blank" rel="noopener noreferrer">get key</a>
-    </div>
-
-    <!-- Mic Trigger -->
     <div class="mic-wrapper">
       <button id="micBtn" class="mic-btn" type="button" title="Tap to speak" aria-label="Voice search">
         <svg viewBox="0 0 24 24">
@@ -372,9 +317,8 @@
       <div id="micStatus">tap to speak</div>
     </div>
 
-    <!-- Text Search -->
     <div class="search-box">
-      <textarea id="sceneInput" placeholder="e.g. a hero fights in the rain inside a metro station while classical music plays..."></textarea>
+      <textarea id="sceneInput" placeholder="e.g. wakes up from coma in empty london hospital zombies..."></textarea>
       <div class="controls">
         <select id="voiceLang" title="Speech Recognition Language">
           <option value="en-IN">english (india)</option>
@@ -389,7 +333,6 @@
       </div>
     </div>
 
-    <!-- Results -->
     <div id="results"></div>
   </div>
 
@@ -398,7 +341,6 @@
   <script>
     const TMDB_API_KEY = "6a5b2dd8eadb3b75496899f8a8fdcbf2";
 
-    const geminiKeyInput = document.getElementById("geminiKeyInput");
     const micBtn = document.getElementById("micBtn");
     const micStatus = document.getElementById("micStatus");
     const sceneInput = document.getElementById("sceneInput");
@@ -406,17 +348,6 @@
     const findBtn = document.getElementById("findBtn");
     const resultsDiv = document.getElementById("results");
 
-    // Load saved Gemini key if present
-    const savedKey = localStorage.getItem("movai_gemini_key");
-    if (savedKey) {
-      geminiKeyInput.value = savedKey;
-    }
-
-    geminiKeyInput.addEventListener("input", function () {
-      localStorage.setItem("movai_gemini_key", geminiKeyInput.value.trim());
-    });
-
-    // Voice Recognition Setup
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognition = null;
     let isListening = false;
@@ -428,3 +359,69 @@
 
       recognition.onstart = function () {
         isListening = true;
+        micBtn.classList.add("listening");
+        micStatus.textContent = "listening... speak now";
+      };
+
+      recognition.onresult = function (event) {
+        let transcript = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        sceneInput.value = transcript;
+      };
+
+      recognition.onerror = function (event) {
+        micStatus.textContent = "mic error: " + event.error;
+        stopListeningUI();
+      };
+
+      recognition.onend = function () {
+        stopListeningUI();
+        if (sceneInput.value.trim().length > 2) {
+          micStatus.textContent = "searching...";
+          findMovie();
+        } else {
+          micStatus.textContent = "tap to speak";
+        }
+      };
+    }
+
+    micBtn.addEventListener("click", function () {
+      if (!SpeechRecognition) {
+        micStatus.textContent = "voice search requires Chrome, Edge, or Safari";
+        return;
+      }
+      if (isListening) {
+        recognition.stop();
+      } else {
+        try {
+          recognition.lang = voiceLang.value;
+          sceneInput.value = "";
+          recognition.start();
+        } catch (e) {
+          micStatus.textContent = "mic error: " + e.message;
+        }
+      }
+    });
+
+    function stopListeningUI() {
+      isListening = false;
+      micBtn.classList.remove("listening");
+    }
+
+    findBtn.addEventListener("click", findMovie);
+
+    sceneInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        findMovie();
+      }
+    });
+
+    function stripHtml(html) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = html;
+      return tmp.textContent || tmp.innerText || "";
+    }
+
