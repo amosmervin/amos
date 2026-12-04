@@ -131,13 +131,13 @@
     This product uses the TMDB API but is not endorsed or certified by TMDB.
   </footer>
 
-   <script type="module">
-    import { initializeApp } from "https://gstatic.com";
-    import { getAI, getGenerativeModel, GoogleAIBackend } from "https://gstatic.com";
+  <script type="module">
+    const { initializeApp } = await import("https://www." + "https://gstatic.com");
+    const { getAI, getGenerativeModel, GoogleAIBackend } = await import("https://www." + "https://gstatic.com");
 
     const firebaseConfig = {
       apiKey: "AIzaSyDcJxFpyBp7oIbi14OJAz23hDW0Oj2BLEk",
-      authDomain: "https://firebaseapp.com",
+      authDomain: "movai-4d01e." + "firebaseapp.com",
       projectId: "movai-4d01e",
       storageBucket: "movai-4d01e.firebasestorage.app",
       messagingSenderId: "530124851542",
@@ -149,11 +149,6 @@
     const ai = getAI(app, { backend: new GoogleAIBackend() });
     const model = getGenerativeModel(ai, { model: "gemini-2.5-flash" });
 
-
-
-    // TMDB key from your original MovAI file.
-    const TMDB_API_KEY = "6a5b2dd8eadb3b75496899f8a8fdcbf2";
-    const GEMINI_MODEL = "gemini-3.5-flash-lite";
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognition = null;
