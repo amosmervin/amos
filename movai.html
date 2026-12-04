@@ -132,25 +132,23 @@
   </footer>
 
   <script type="module">
-  import { initializeApp } from "https://gstatic.com";
+    import { initializeApp } from "https://gstatic.com";
+    import { getAI, getGenerativeModel, GoogleAIBackend } from "https://gstatic.com";
 
-  import { getAI, getGenerativeModel, GoogleAIBackend } from "https://gstatic.com";
+    const firebaseConfig = {
+      apiKey: "AIzaSyDcJxFpyBp7oIbi14OJAz23hDW0Oj2BLEk",
+      authDomain: "https://firebaseapp.com",
+      projectId: "movai-4d01e",
+      storageBucket: "movai-4d01e.firebasestorage.app",
+      messagingSenderId: "530124851542",
+      appId: "1:530124851542:web:0f8c53dede304a64472ef7",
+      measurementId: "G-55BWL8XM3T"
+    };
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyDcJxFpyBp7oIbi14OJAz23hDW0Oj2BLEk",
-    authDomain: "https://firebaseapp.com",
-    projectId: "movai-4d01e",
-    storageBucket: "movai-4d01e.firebasestorage.app",
-    messagingSenderId: "530124851542",
-    appId: "1:530124851542:web:0f8c53dede304a64472ef7",
-    measurementId: "G-55BWL8XM3T"
-  };
+    const app = initializeApp(firebaseConfig);
+    const ai = getAI(app, { backend: new GoogleAIBackend() });
+    const model = getGenerativeModel(ai, { model: "gemini-2.5-flash" });
 
-  const app = initializeApp(firebaseConfig);
- 
-
-  const ai = getAI(app, { backend: new GoogleAIBackend() });
-  const model = getGenerativeModel(ai, { model: "gemini-2.5-flash" });
 
     // TMDB key from your original MovAI file.
     const TMDB_API_KEY = "6a5b2dd8eadb3b75496899f8a8fdcbf2";
